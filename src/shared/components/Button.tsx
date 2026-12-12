@@ -12,6 +12,7 @@ type ButtonProps = {
   customStyle?: string;
   textStyle?: string;
   loadingColorClassName?: string;
+  testID?: string;
 };
 
 export const Button = ({
@@ -22,6 +23,7 @@ export const Button = ({
   customStyle,
   textStyle,
   loadingColorClassName = "accent-white",
+  testID,
 }: ButtonProps) => {
   return (
     <TouchableOpacity
@@ -29,6 +31,10 @@ export const Button = ({
       onPress={onPress}
       disabled={disabled}
       activeOpacity={0.7}
+      accessibilityRole="button"
+      accessibilityLabel={btnText}
+      accessibilityState={{ disabled: !!disabled, busy: !!isLoading }}
+      testID={testID}
     >
       {isLoading
         ? <Indicator size="small" colorClassName={loadingColorClassName} />

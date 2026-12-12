@@ -1,0 +1,11 @@
+node_modules/
+.expo/
+dist/
+web-build/
+coverage/
+ios/
+android/
+modules/app-language/ios/
+modules/app-language/android/
+package-lock.json
+uniwind-types.d.ts
