@@ -2,36 +2,25 @@ import React from "react";
 import { Text, View, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
-import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { formatCompactMoney, getFormattedDate } from "../../../shared/utils/utility";
-import { RootStackParamList } from "../../../app/navigation/AppNavigation";
+import type { RootStackParamList } from "../../../app/navigation/AppNavigation";
 import { fonts } from "../../../shared/theme/fonts";
-
-export interface ExpenseItemProps {
-  id?: string;
-  title: string;
-  amount: number;
-  date: { seconds: number };
-}
+import type { Expense } from "../types/expense";
 
 const textBase = `self-start text-mainColor ${fonts.medium}`;
 
-export const ExpenseItem = ({ id, title, amount, date }: ExpenseItemProps) => {
+export const ExpenseItem = ({ id, title, amount, date }: Expense) => {
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
 
-  const expensePressHandler = ({
-    id,
-    title,
-    amount,
-    date,
-  }: ExpenseItemProps) => {
+  const expensePressHandler = () => {
     navigation.navigate("ManageExpense", { data: { id, title, amount, date } });
   };
 
   return (
     <TouchableOpacity
-      onPress={() => expensePressHandler({ id, title, amount, date })}
+      onPress={expensePressHandler}
       activeOpacity={0.9}
       className="px-4 py-3 my-1 mx-4 bg-bgContainer rounded-md flex-row justify-between items-center shadow-xs"
     >

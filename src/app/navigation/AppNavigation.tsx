@@ -12,32 +12,23 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import * as SplashScreen from "expo-splash-screen";
 import { useUniwind } from "uniwind";
 
-import { ExpenseItemProps } from "../../features/expenses/components/ExpenseItem";
-import { Expenses } from "../../features/expenses/screens/Expenses";
+import { type Expense, Expenses, ManageExpense } from "../../features/expenses";
+import { Budget } from "../../features/budget";
+import { Settings } from "../../features/settings";
 import i18n from "../../shared/i18n/config";
-import { ManageExpense } from "../../features/expenses/screens/ManageExpense";
-import Budget from "../../features/budget/screens/Budget";
-import Settings from "../../features/settings/screens/Settings";
-import { Login } from "../../features/auth/screens/Login";
-import { Signup } from "../../features/auth/screens/Signup";
 import BadgePlus from "../../assets/svgs/badge-plus.svg";
 import Banknote from "../../assets/svgs/banknote-arrow-down.svg";
 import Coins from "../../assets/svgs/hand-coins.svg";
 import SettingsIcon from "../../assets/svgs/settings.svg";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { getUserLanguage, saveUserLanguage } from "../../shared/api/user";
+import { getDatabase } from "../../shared/db/database";
 import { getLanguagePreference } from "../../shared/i18n/language";
 import { loadThemePreference } from "../../shared/theme/themePreference";
 import { fonts } from "../../shared/theme/fonts";
 import { useTheme } from "../../shared/theme/useTheme";
 
 export type RootStackParamList = {
-  Login: undefined;
-  Signup: undefined;
-  ExpensesOverview:
-    | { screen: keyof ExpensesOverviewParamList; data?: ExpenseItemProps }
-    | undefined;
-  ManageExpense: { data: ExpenseItemProps };
+  ExpensesOverview: { screen: keyof ExpensesOverviewParamList } | undefined;
+  ManageExpense: { data: Expense };
 };
 
 export type ExpensesOverviewParamList = {
@@ -91,7 +82,10 @@ function BottomTabsExpenses() {
         tabBarInactiveTintColor: inactiveColor,
         tabBarIcon: ({ focused }) => getBottomTabIcon(route.name, focused),
         tabBarLabel: ({ children, color }) => (
-          <Text className={`text-[12px] mb-0.5 ${fonts.medium}`} style={{ color }}>
+          <Text
+            className={`text-[12px] mb-0.5 ${fonts.medium}`}
+            style={{ color }}
+          >
             {i18n.t(`${children}`)}
           </Text>
         ),
@@ -112,7 +106,7 @@ function BottomTabsExpenses() {
 }
 
 const AppNavigation = () => {
-  const [initialRoute, setInitialRoute] = useState<string | null>(null);
+  const [isReady, setIsReady] = useState<boolean>(false);
   const { getThemeColor } = useTheme();
   const { theme } = useUniwind();
 
@@ -129,36 +123,24 @@ const AppNavigation = () => {
     },
   };
 
-  // The language may have been changed from system settings, so keep the account in sync.
-  const syncAccountLanguage = async () => {
-    const language = getLanguagePreference();
-    if (language !== (await getUserLanguage())) {
-      await saveUserLanguage(language);
-    }
-  };
-
   useEffect(() => {
-    const checkLoginStatus = async () => {
-      await loadThemePreference();
-      const token = await AsyncStorage.getItem("authToken");
-      token ? setInitialRoute("ExpensesOverview") : setInitialRoute("Login");
-      if (token) {
-        syncAccountLanguage();
-      }
+    let cancelled = false;
+    const prepare = async () => {
+      await Promise.allSettled([loadThemePreference(), getDatabase()]);
+      if (!cancelled) setIsReady(true);
     };
 
-    checkLoginStatus();
+    prepare();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {
-    const hideSplash = async () => {
-      if (initialRoute) {
-        await SplashScreen.hideAsync();
-      }
-    };
-
-    hideSplash();
-  }, [initialRoute]);
+    if (isReady) {
+      void SplashScreen.hideAsync();
+    }
+  }, [isReady]);
 
   useEffect(() => {
     if (Platform.OS !== "android") return;
@@ -173,7 +155,7 @@ const AppNavigation = () => {
     return () => subscription.remove();
   }, []);
 
-  if (!initialRoute) {
+  if (!isReady) {
     return null;
   }
 
@@ -181,15 +163,12 @@ const AppNavigation = () => {
     <NavigationContainer theme={navigationTheme}>
       <Stack.Navigator
         id={undefined}
-        initialRouteName={initialRoute as keyof RootStackParamList}
         screenOptions={{
           headerStyle: { backgroundColor: getThemeColor("primaryColor") },
           headerTintColor: getThemeColor("white"),
           headerShown: false,
         }}
       >
-        <Stack.Screen name="Login" component={Login} />
-        <Stack.Screen name="Signup" component={Signup} />
         <Stack.Screen name="ExpensesOverview" component={BottomTabsExpenses} />
         <Stack.Screen name="ManageExpense" component={ManageExpense} />
       </Stack.Navigator>

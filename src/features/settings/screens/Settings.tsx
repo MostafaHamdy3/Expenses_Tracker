@@ -1,43 +1,36 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { onAuthStateChanged } from "firebase/auth";
+import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 
 import i18n from "../../../shared/i18n/config";
 import { fonts } from "../../../shared/theme/fonts";
-import { RootStackParamList } from "../../../app/navigation/AppNavigation";
-import { auth } from "../../../shared/config/firebase";
-import { queryClient } from "../../../shared/api/queryClient";
-import { saveUserLanguage } from "../../../shared/api/user";
-import { useUserBudget } from "../../../shared/hooks/useUser";
+import type { RootStackParamList } from "../../../app/navigation/AppNavigation";
+import { useBudget } from "../../budget";
 import { NavigationHeader } from "../../../shared/components/NavigationHeader";
 import { SettingsRow } from "../components/SettingsRow";
-import { ConfirmModal } from "../../../shared/components/ConfirmModal";
+import BackupSection from "../components/BackupSection";
 import OptionPicker, {
-  OptionPickerHandle,
-  PickerOption,
+  type OptionPickerHandle,
+  type PickerOption,
 } from "../components/OptionPicker";
 import {
-  LanguagePreference,
+  type LanguagePreference,
   applyLanguagePreference,
   getLanguagePreference,
   languageNames,
 } from "../../../shared/i18n/language";
 import {
-  ThemePreference,
+  type ThemePreference,
   applyThemePreference,
   getThemePreference,
 } from "../../../shared/theme/themePreference";
 import { formatMoney } from "../../../shared/utils/utility";
 import appConfig from "../../../../app.json";
-import Mail from "../../../assets/svgs/mail.svg";
 import Banknote from "../../../assets/svgs/banknote-arrow-down.svg";
 import Languages from "../../../assets/svgs/languages.svg";
 import SunMoon from "../../../assets/svgs/sun-moon.svg";
 import Info from "../../../assets/svgs/info.svg";
-import Logout from "../../../assets/svgs/log-out.svg";
 
 const sectionTitle = `text-[14px] text-placeholderColor ${fonts.medium} mt-3 mb-1.5 mx-1`;
 const section =
@@ -58,10 +51,8 @@ const themeOptions: PickerOption<ThemePreference>[] = [
 const Settings = () => {
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const { data: userBudget = 0 } = useUserBudget();
+  const { data: userBudget = 0 } = useBudget();
 
-  const [email, setEmail] = useState<string>(auth.currentUser?.email ?? "");
-  const [showLogoutModal, setShowLogoutModal] = useState<boolean>(false);
   const [language, setLanguage] = useState<LanguagePreference>(
     getLanguagePreference,
   );
@@ -71,15 +62,9 @@ const Settings = () => {
   const languagePickerRef = useRef<OptionPickerHandle>(null);
   const themePickerRef = useRef<OptionPickerHandle>(null);
 
-  useEffect(
-    () => onAuthStateChanged(auth, (user) => setEmail(user?.email ?? "")),
-    [],
-  );
-
   const changeLanguageHandler = async (selected: LanguagePreference) => {
     if (selected === language) return;
     setLanguage(selected);
-    await saveUserLanguage(selected);
     await applyLanguagePreference(selected);
   };
 
@@ -93,28 +78,9 @@ const Settings = () => {
     navigation.navigate("ExpensesOverview", { screen: "Budget" });
   };
 
-  const logoutHandler = async () => {
-    try {
-      await AsyncStorage.removeItem("authToken");
-      await AsyncStorage.removeItem("userId");
-      queryClient.clear();
-      setShowLogoutModal(false);
-      navigation.replace("Login");
-    } catch (error) {
-      console.error("Logout error:", error);
-    }
-  };
-
   return (
     <View className="flex-1 bg-bgScreen">
       <NavigationHeader title={i18n.t("Settings")} />
-      <ConfirmModal
-        showModal={showLogoutModal}
-        closeModal={() => setShowLogoutModal(false)}
-        confirm={logoutHandler}
-        isLoading={false}
-        title={i18n.t("confirmLogout")}
-      />
       <OptionPicker
         ref={languagePickerRef}
         title={i18n.t("chooseLanguage")}
@@ -130,14 +96,8 @@ const Settings = () => {
         onSelect={changeThemeHandler}
       />
       <ScrollView contentContainerClassName="px-[4%] py-4">
-        <Text className={sectionTitle}>{i18n.t("account")}</Text>
+        <Text className={sectionTitle}>{i18n.t("Budget")}</Text>
         <View className={section}>
-          {!!email && (
-            <>
-              <SettingsRow Icon={Mail} label={i18n.t("email")} value={email} />
-              <View className="h-px bg-borderColor mx-4" />
-            </>
-          )}
           <SettingsRow
             Icon={Banknote}
             label={i18n.t("monthlyBudget")}
@@ -146,6 +106,8 @@ const Settings = () => {
             onPress={budgetHandler}
           />
         </View>
+
+        <BackupSection sectionTitleStyle={sectionTitle} sectionStyle={section} />
 
         <Text className={sectionTitle}>{i18n.t("preferences")}</Text>
         <View className={section}>
@@ -175,15 +137,6 @@ const Settings = () => {
             label={i18n.t("appVersion")}
             value={appConfig.expo.version}
             valueStyle="font-num-medium"
-          />
-        </View>
-
-        <View className={`${section} mt-6`}>
-          <SettingsRow
-            Icon={Logout}
-            label={i18n.t("logout")}
-            destructive
-            onPress={() => setShowLogoutModal(true)}
           />
         </View>
       </ScrollView>
