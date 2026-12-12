@@ -1,4 +1,4 @@
-import { twMerge, type ClassNameValue } from "tailwind-merge";
+import { twMerge, type ClassNameValue } from 'tailwind-merge';
 
 // Joins classNames and lets later classes override conflicting earlier ones
 // (e.g. a component's `customStyle` over its defaults).

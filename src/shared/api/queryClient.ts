@@ -1,5 +1,5 @@
-import { AppState, Platform } from "react-native";
-import { QueryClient, focusManager } from "@tanstack/react-query";
+import { AppState, Platform } from 'react-native';
+import { QueryClient, focusManager } from '@tanstack/react-query';
 
 export const queryClient = new QueryClient({
   defaultOptions: {
@@ -12,10 +12,10 @@ export const queryClient = new QueryClient({
 });
 
 // React Native has no window focus event, so treat "app became active" as focus.
-if (Platform.OS !== "web") {
+if (Platform.OS !== 'web') {
   focusManager.setEventListener((setFocused) => {
-    const subscription = AppState.addEventListener("change", (state) => {
-      setFocused(state === "active");
+    const subscription = AppState.addEventListener('change', (state) => {
+      setFocused(state === 'active');
     });
     return () => subscription.remove();
   });

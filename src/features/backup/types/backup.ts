@@ -24,10 +24,7 @@ export type BackupSummary = {
   exportedAt: Date;
 };
 
-export type BackupErrorCode =
-  | "backupInvalidFile"
-  | "backupTooLarge"
-  | "backupNewerVersion";
+export type BackupErrorCode = 'backupInvalidFile' | 'backupTooLarge' | 'backupNewerVersion';
 
 // `code` doubles as the translation key shown to the user.
 export class BackupError extends Error {
@@ -35,7 +32,7 @@ export class BackupError extends Error {
 
   constructor(code: BackupErrorCode) {
     super(code);
-    this.name = "BackupError";
+    this.name = 'BackupError';
     this.code = code;
   }
 }

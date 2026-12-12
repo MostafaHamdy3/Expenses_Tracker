@@ -1,12 +1,12 @@
-import React from 'react'
-import { Pressable, Text, View } from 'react-native'
+import React from 'react';
+import { Pressable, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
-import { isRTL } from '../i18n/resources';
-import i18n from '../i18n/config';
-import { fonts } from '../theme/fonts';
-import { useTheme } from '../theme/useTheme';
-import ArrowBack from '../../assets/svgs/arrow-right.svg';
+import { isRTL } from '@shared/i18n/resources';
+import i18n from '@shared/i18n/config';
+import { fonts } from '@shared/theme/fonts';
+import { useTheme } from '@shared/theme/useTheme';
+import ArrowBack from '@assets/svgs/arrow-right.svg';
 
 type NavigationHeaderProps = {
   title: string;
@@ -26,7 +26,9 @@ export const NavigationHeader = ({ title, showArrow }: NavigationHeaderProps) =>
   return (
     <View className="h-25 flex-row justify-between items-center bg-primaryColor px-2 rounded-b-lg pt-10.5">
       <View className="flex-row-reverse items-center gap-1">
-        <Text className={`text-white text-[18px] ${fonts.medium} ${showArrow ? 'mx-0.5' : 'mx-2'}`}>{title}</Text>
+        <Text className={`text-white text-[18px] ${fonts.medium} ${showArrow ? 'mx-0.5' : 'mx-2'}`}>
+          {title}
+        </Text>
         {showArrow && (
           <Pressable
             onPress={goBackHandler}
@@ -39,5 +41,5 @@ export const NavigationHeader = ({ title, showArrow }: NavigationHeaderProps) =>
         )}
       </View>
     </View>
-  )
-}
+  );
+};

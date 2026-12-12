@@ -1,16 +1,13 @@
-import type { SQLiteDatabase } from "expo-sqlite";
+import type { SQLiteDatabase } from 'expo-sqlite';
 
-import { getDatabase } from "./database";
+import { getDatabase } from './database';
 
-export type SettingKey = "monthlyBudget" | "lastBackupAt";
+export type SettingKey = 'monthlyBudget' | 'lastBackupAt';
 
-export const getSetting = async (
-  key: SettingKey,
-  db?: SQLiteDatabase,
-): Promise<string | null> => {
+export const getSetting = async (key: SettingKey, db?: SQLiteDatabase): Promise<string | null> => {
   const executor = db ?? (await getDatabase());
   const row = await executor.getFirstAsync<{ value: string }>(
-    "SELECT value FROM settings WHERE key = ?",
+    'SELECT value FROM settings WHERE key = ?',
     key,
   );
   return row?.value ?? null;
@@ -23,16 +20,13 @@ export const setSetting = async (
 ): Promise<void> => {
   const executor = db ?? (await getDatabase());
   await executor.runAsync(
-    "INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+    'INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',
     key,
     value,
   );
 };
 
-export const deleteSetting = async (
-  key: SettingKey,
-  db?: SQLiteDatabase,
-): Promise<void> => {
+export const deleteSetting = async (key: SettingKey, db?: SQLiteDatabase): Promise<void> => {
   const executor = db ?? (await getDatabase());
-  await executor.runAsync("DELETE FROM settings WHERE key = ?", key);
+  await executor.runAsync('DELETE FROM settings WHERE key = ?', key);
 };

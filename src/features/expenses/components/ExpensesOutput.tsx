@@ -1,21 +1,18 @@
-import React, { useCallback } from "react";
+import React, { useCallback } from 'react';
 import {
   Text,
   FlatList,
   View,
-  ListRenderItem,
+  type ListRenderItem,
   RefreshControl,
   ActivityIndicator,
-} from "react-native";
+} from 'react-native';
 
-import type { Expense } from "../types/expense";
-import { fonts } from "../../../shared/theme/fonts";
-import { AnimatedExpenseItem } from "./AnimatedExpenseItem";
+import type { Expense } from '../types/expense';
+import { fonts } from '@shared/theme/fonts';
+import { AnimatedExpenseItem } from './AnimatedExpenseItem';
 
-import Animated, {
-  useAnimatedScrollHandler,
-  useSharedValue,
-} from "react-native-reanimated";
+import Animated, { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated';
 
 type ExpensesOutputProps = {
   expenses: Expense[];
@@ -41,21 +38,20 @@ export const ExpensesOutput = ({
 }: ExpensesOutputProps) => {
   const scrollY = useSharedValue(0);
 
-  const scrollHandler = useAnimatedScrollHandler({onScroll: (event) => {
-    scrollY.value = event.contentOffset.y;
-  }});
+  const scrollHandler = useAnimatedScrollHandler({
+    onScroll: (event) => {
+      scrollY.value = event.contentOffset.y;
+    },
+  });
 
-  const renderItem: ListRenderItem<Expense> = useCallback(({ item, index }) => {
-    const itemPosition = index * ITEM_HEIGHT + 60;
+  const renderItem: ListRenderItem<Expense> = useCallback(
+    ({ item, index }) => {
+      const itemPosition = index * ITEM_HEIGHT + 60;
 
-    return (
-      <AnimatedExpenseItem
-        item={item}
-        itemPosition={itemPosition}
-        scrollY={scrollY}
-      />
-    );
-  }, []);
+      return <AnimatedExpenseItem item={item} itemPosition={itemPosition} scrollY={scrollY} />;
+    },
+    [scrollY],
+  );
 
   return (
     <AnimatedFlatList
@@ -75,14 +71,18 @@ export const ExpensesOutput = ({
         />
       }
       ListEmptyComponent={
-        <Text className={`text-mainColor text-[20px] ${fonts.medium} mx-10.5 text-center mt-[50%] leading-7.5`}>
+        <Text
+          className={`text-mainColor text-[20px] ${fonts.medium} mx-10.5 text-center mt-[50%] leading-7.5`}
+        >
           {fallBackText}
         </Text>
       }
       ListFooterComponent={
-        isLoadingMore
-          ? <ActivityIndicator className="my-4" colorClassName="accent-primaryColor" />
-          : <View className="h-3" />
+        isLoadingMore ? (
+          <ActivityIndicator className="my-4" colorClassName="accent-primaryColor" />
+        ) : (
+          <View className="h-3" />
+        )
       }
     />
   );

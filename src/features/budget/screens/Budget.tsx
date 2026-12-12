@@ -1,28 +1,28 @@
-import React, { useCallback, useRef } from 'react'
-import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
-import { NativeStackNavigationProp } from '@react-navigation/native-stack'
-import { AnimatedCircularProgress } from 'react-native-circular-progress'
-import { SvgProps } from 'react-native-svg'
+import React, { useCallback, useRef } from 'react';
+import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { type NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { AnimatedCircularProgress } from 'react-native-circular-progress';
+import { type SvgProps } from 'react-native-svg';
 
-import i18n from '../../../shared/i18n/config'
-import { appLanguage } from '../../../shared/i18n/resources'
-import { formatMoney } from '../../../shared/utils/utility'
-import { cn } from '../../../shared/utils/cn'
-import { fonts } from '../../../shared/theme/fonts'
-import { useTheme } from '../../../shared/theme/useTheme'
-import { ThemeColor } from '../../../shared/theme/colors'
-import type { RootStackParamList } from '../../../app/navigation/AppNavigation'
-import { useExpensesTotal } from '../../expenses'
-import { useBudget } from '../hooks/useBudget'
-import AddOrUpdateBudget, { AddOrUpdateBudgetHandle } from '../components/AddOrUpdateBudget'
-import { NavigationHeader } from '../../../shared/components/NavigationHeader'
-import { Button } from '../../../shared/components/Button'
-import { Indicator } from '../../../shared/components/Indicator'
-import Edit from '../../../assets/svgs/square-pen.svg'
-import Banknote from '../../../assets/svgs/banknote-arrow-down.svg'
-import Coins from '../../../assets/svgs/hand-coins.svg'
-import TrendingUp from '../../../assets/svgs/trending-up.svg'
+import i18n from '@shared/i18n/config';
+import { appLanguage } from '@shared/i18n/resources';
+import { formatMoney } from '@shared/utils/utility';
+import { cn } from '@shared/utils/cn';
+import { fonts } from '@shared/theme/fonts';
+import { useTheme } from '@shared/theme/useTheme';
+import { type ThemeColor } from '@shared/theme/colors';
+import type { RootStackParamList } from '@app/navigation/AppNavigation';
+import { useExpensesTotal } from '@features/expenses';
+import { useBudget } from '../hooks/useBudget';
+import AddOrUpdateBudget, { type AddOrUpdateBudgetHandle } from '../components/AddOrUpdateBudget';
+import { NavigationHeader } from '@shared/components/NavigationHeader';
+import { Button } from '@shared/components/Button';
+import { Indicator } from '@shared/components/Indicator';
+import Edit from '@assets/svgs/square-pen.svg';
+import Banknote from '@assets/svgs/banknote-arrow-down.svg';
+import Coins from '@assets/svgs/hand-coins.svg';
+import TrendingUp from '@assets/svgs/trending-up.svg';
 
 type BudgetStatus = 'onTrack' | 'spendingFast' | 'overBudget';
 
@@ -63,7 +63,9 @@ const StatTile = ({ Icon, label, value, onPress }: StatTileProps) => {
       <View className="w-9 h-9 rounded-full items-center justify-center bg-bgScreen me-3">
         <Icon width={18} height={18} color={getThemeColor('placeholderColor')} />
       </View>
-      <Text className={`flex-1 text-[15px] text-placeholderColor text-start ${fonts.medium}`}>{label}</Text>
+      <Text className={`flex-1 text-[15px] text-placeholderColor text-start ${fonts.medium}`}>
+        {label}
+      </Text>
       <Text className="text-[17px] text-mainColor font-num-bold" numberOfLines={1}>
         {value}
       </Text>
@@ -96,10 +98,10 @@ const Budget = () => {
   const today = new Date();
   const daysInMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
   const daysLeft = daysInMonth - today.getDate() + 1;
-  const monthLabel = today.toLocaleDateString(
-    appLanguage === 'ar' ? 'ar-u-nu-latn' : 'en-US',
-    { month: 'long', year: 'numeric' },
-  );
+  const monthLabel = today.toLocaleDateString(appLanguage === 'ar' ? 'ar-u-nu-latn' : 'en-US', {
+    month: 'long',
+    year: 'numeric',
+  });
 
   // Budget math
   const hasBudget = userBudget > 0;
@@ -107,9 +109,11 @@ const Budget = () => {
   const spentRatio = hasBudget ? spent / userBudget : 0;
   const monthRatio = today.getDate() / daysInMonth;
   const status: BudgetStatus =
-    remaining < 0 ? 'overBudget'
-      : spentRatio > monthRatio + PACE_TOLERANCE ? 'spendingFast'
-      : 'onTrack';
+    remaining < 0
+      ? 'overBudget'
+      : spentRatio > monthRatio + PACE_TOLERANCE
+        ? 'spendingFast'
+        : 'onTrack';
   // The ring empties as money is spent; once over budget it shows full and red.
   const ringFill = status === 'overBudget' ? 100 : Math.max(0, (remaining / userBudget) * 100);
   const perDay = Math.max(remaining, 0) / daysLeft;
@@ -118,13 +122,15 @@ const Budget = () => {
   const renderEmptyState = () => (
     <View className={`${card} items-center px-6 py-8`}>
       <Image
-        source={require('../../../assets/icons/specify_budget.jpg')}
+        source={require('@assets/icons/specify_budget.jpg')}
         className="w-36 h-36 rounded-3xl"
       />
       <Text className={`text-[20px] text-mainColor text-center ${fonts.bold} mt-6`}>
         {i18n.t('noBudgetTitle')}
       </Text>
-      <Text className={`text-[15px] text-placeholderColor text-center ${fonts.regular} mt-2 leading-5.5`}>
+      <Text
+        className={`text-[15px] text-placeholderColor text-center ${fonts.regular} mt-2 leading-5.5`}
+      >
         {i18n.t('noBudgetDescription')}
       </Text>
       <Button
@@ -154,13 +160,18 @@ const Budget = () => {
           {() => (
             <View className="items-center px-6">
               <Text
-                className={cn('text-[30px] font-num-bold', status === 'overBudget' ? 'text-error500' : 'text-mainColor')}
+                className={cn(
+                  'text-[30px] font-num-bold',
+                  status === 'overBudget' ? 'text-error500' : 'text-mainColor',
+                )}
                 numberOfLines={1}
                 adjustsFontSizeToFit
               >
                 {formatMoney(Math.abs(remaining))}
               </Text>
-              <Text className={`text-[14px] text-placeholderColor text-center ${fonts.medium} mt-1`}>
+              <Text
+                className={`text-[14px] text-placeholderColor text-center ${fonts.medium} mt-1`}
+              >
                 {status === 'overBudget'
                   ? i18n.t('overBy', { amount: formatMoney(userBudget) })
                   : i18n.t('left', { amount: formatMoney(userBudget) })}
@@ -185,9 +196,18 @@ const Budget = () => {
 
       {/* Key numbers */}
       <View className="gap-3 mt-4">
-        <StatTile Icon={Banknote} label={i18n.t('Budget')} value={formatMoney(userBudget)} onPress={openBudgetSheet} />
+        <StatTile
+          Icon={Banknote}
+          label={i18n.t('Budget')}
+          value={formatMoney(userBudget)}
+          onPress={openBudgetSheet}
+        />
         <StatTile Icon={Coins} label={i18n.t('spent')} value={formatMoney(spent)} />
-        <StatTile Icon={TrendingUp} label={i18n.t('perDay')} value={formatMoney(Math.floor(perDay * 100) / 100)} />
+        <StatTile
+          Icon={TrendingUp}
+          label={i18n.t('perDay')}
+          value={formatMoney(Math.floor(perDay * 100) / 100)}
+        />
       </View>
     </>
   );
@@ -227,4 +247,4 @@ const Budget = () => {
   );
 };
 
-export default Budget
+export default Budget;

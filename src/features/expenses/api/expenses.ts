@@ -1,13 +1,13 @@
-import { getDatabase } from "../../../shared/db/database";
+import { getDatabase } from '@shared/db/database';
 import {
   EXPENSE_TITLE_MAX_LENGTH,
   MAX_AMOUNT_CENTS,
   MAX_DATE_SECONDS,
   MIN_DATE_SECONDS,
-} from "../../../shared/db/schema";
-import { fromCents, toCents } from "../../../shared/utils/money";
-import { type ExpensesPeriod, getPeriodStartSeconds } from "../../../shared/utils/utility";
-import type { Expense, ExpenseInput } from "../types/expense";
+} from '@shared/db/schema';
+import { fromCents, toCents } from '@shared/utils/money';
+import { type ExpensesPeriod, getPeriodStartSeconds } from '@shared/utils/utility';
+import type { Expense, ExpenseInput } from '../types/expense';
 
 // Keyset cursor: the last row of the previous page in (date DESC, id DESC) order.
 export type ExpensesCursor = { dateSeconds: number; id: number };
@@ -40,13 +40,17 @@ const toRowValues = (input: ExpenseInput) => {
   const dateSeconds = Math.floor(input.date.seconds);
 
   if (title.length === 0 || title.length > EXPENSE_TITLE_MAX_LENGTH) {
-    throw new Error("titleError");
+    throw new Error('titleError');
   }
   if (!Number.isFinite(amountCents) || amountCents <= 0 || amountCents > MAX_AMOUNT_CENTS) {
-    throw new Error("amountError");
+    throw new Error('amountError');
   }
-  if (!Number.isFinite(dateSeconds) || dateSeconds < MIN_DATE_SECONDS || dateSeconds > MAX_DATE_SECONDS) {
-    throw new Error("dateError");
+  if (
+    !Number.isFinite(dateSeconds) ||
+    dateSeconds < MIN_DATE_SECONDS ||
+    dateSeconds > MAX_DATE_SECONDS
+  ) {
+    throw new Error('dateError');
   }
   return { title, amountCents, dateSeconds };
 };
@@ -54,8 +58,8 @@ const toRowValues = (input: ExpenseInput) => {
 const periodFilter = (period: ExpensesPeriod) => {
   const periodStart = getPeriodStartSeconds(period);
   return periodStart === null
-    ? { clause: "", params: [] as number[] }
-    : { clause: "date_seconds >= ?", params: [periodStart] };
+    ? { clause: '', params: [] as number[] }
+    : { clause: 'date_seconds >= ?', params: [periodStart] };
 };
 
 export const fetchExpensesPage = async (
@@ -73,11 +77,11 @@ export const fetchExpensesPage = async (
   }
   if (cursor) {
     // Row-value comparison walks the (date_seconds, id) index without OFFSET scans.
-    conditions.push("(date_seconds, id) < (?, ?)");
+    conditions.push('(date_seconds, id) < (?, ?)');
     params.push(cursor.dateSeconds, cursor.id);
   }
 
-  const where = conditions.length ? `WHERE ${conditions.join(" AND ")}` : "";
+  const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
   // Fetch one extra row to know whether another page exists.
   const rows = await db.getAllAsync<ExpenseRow>(
     `SELECT id, title, amount_cents, date_seconds FROM expenses ${where}
@@ -99,7 +103,7 @@ export const fetchExpensesTotal = async (period: ExpensesPeriod): Promise<number
   const db = await getDatabase();
   const filter = periodFilter(period);
   const row = await db.getFirstAsync<{ total: number | null }>(
-    `SELECT SUM(amount_cents) AS total FROM expenses ${filter.clause ? `WHERE ${filter.clause}` : ""}`,
+    `SELECT SUM(amount_cents) AS total FROM expenses ${filter.clause ? `WHERE ${filter.clause}` : ''}`,
     filter.params,
   );
   return fromCents(row?.total ?? 0);
@@ -109,18 +113,24 @@ export const addExpense = async (input: ExpenseInput): Promise<void> => {
   const db = await getDatabase();
   const { title, amountCents, dateSeconds } = toRowValues(input);
   await db.runAsync(
-    "INSERT INTO expenses (title, amount_cents, date_seconds) VALUES (?, ?, ?)",
+    'INSERT INTO expenses (title, amount_cents, date_seconds) VALUES (?, ?, ?)',
     title,
     amountCents,
     dateSeconds,
   );
 };
 
-export const updateExpense = async ({ id, data }: { id: number; data: ExpenseInput }): Promise<void> => {
+export const updateExpense = async ({
+  id,
+  data,
+}: {
+  id: number;
+  data: ExpenseInput;
+}): Promise<void> => {
   const db = await getDatabase();
   const { title, amountCents, dateSeconds } = toRowValues(data);
   await db.runAsync(
-    "UPDATE expenses SET title = ?, amount_cents = ?, date_seconds = ? WHERE id = ?",
+    'UPDATE expenses SET title = ?, amount_cents = ?, date_seconds = ? WHERE id = ?',
     title,
     amountCents,
     dateSeconds,
@@ -130,5 +140,5 @@ export const updateExpense = async ({ id, data }: { id: number; data: ExpenseInp
 
 export const deleteExpense = async (id: number): Promise<void> => {
   const db = await getDatabase();
-  await db.runAsync("DELETE FROM expenses WHERE id = ?", id);
+  await db.runAsync('DELETE FROM expenses WHERE id = ?', id);
 };

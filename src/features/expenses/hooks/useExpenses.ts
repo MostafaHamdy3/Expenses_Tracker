@@ -1,9 +1,4 @@
-import {
-  useInfiniteQuery,
-  useMutation,
-  useQuery,
-  useQueryClient,
-} from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import {
   type ExpensesCursor,
@@ -12,13 +7,13 @@ import {
   fetchExpensesPage,
   fetchExpensesTotal,
   updateExpense,
-} from "../api/expenses";
-import type { ExpensesPeriod } from "../../../shared/utils/utility";
+} from '../api/expenses';
+import type { ExpensesPeriod } from '@shared/utils/utility';
 
 export const expenseKeys = {
-  all: ["expenses"] as const,
-  list: (period: ExpensesPeriod) => ["expenses", "list", period] as const,
-  total: (period: ExpensesPeriod) => ["expenses", "total", period] as const,
+  all: ['expenses'] as const,
+  list: (period: ExpensesPeriod) => ['expenses', 'list', period] as const,
+  total: (period: ExpensesPeriod) => ['expenses', 'total', period] as const,
 };
 
 export const useExpenses = (period: ExpensesPeriod) => {

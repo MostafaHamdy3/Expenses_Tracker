@@ -1,6 +1,6 @@
-import { useCSSVariable } from "uniwind";
+import { useCSSVariable } from 'uniwind';
 
-import { themeColors, type ThemeColor } from "./colors";
+import { themeColors, type ThemeColor } from './colors';
 
 const colorVariables = themeColors.map((color) => `--color-${color}`);
 
@@ -9,7 +9,7 @@ export const useTheme = () => {
   const values = useCSSVariable(colorVariables);
 
   const getThemeColor = (color: ThemeColor): string =>
-    String(values[themeColors.indexOf(color)] ?? "");
+    String(values[themeColors.indexOf(color)] ?? '');
 
   return { getThemeColor };
 };
