@@ -2,10 +2,10 @@ import { getDocumentAsync } from "expo-document-picker";
 import { Directory, File, Paths } from "expo-file-system";
 import { Platform } from "react-native";
 
-import { getDatabase } from "../../../shared/db/database";
-import { MAX_AMOUNT_CENTS } from "../../../shared/db/schema";
-import { deleteSetting, getSetting, setSetting } from "../../../shared/db/settings";
-import { getFormattedDate } from "../../../shared/utils/utility";
+import { getDatabase } from "@shared/db/database";
+import { MAX_AMOUNT_CENTS } from "@shared/db/schema";
+import { deleteSetting, getSetting, setSetting } from "@shared/db/settings";
+import { getFormattedDate } from "@shared/utils/utility";
 import { BackupError, type BackupData, type BackupSummary } from "../types/backup";
 import { MAX_BACKUP_BYTES, parseBackup, serializeBackup } from "../utils/backupFormat";
 

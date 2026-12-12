@@ -1,12 +1,12 @@
-import { getDatabase } from "../../../shared/db/database";
+import { getDatabase } from "@shared/db/database";
 import {
   EXPENSE_TITLE_MAX_LENGTH,
   MAX_AMOUNT_CENTS,
   MAX_DATE_SECONDS,
   MIN_DATE_SECONDS,
-} from "../../../shared/db/schema";
-import { fromCents, toCents } from "../../../shared/utils/money";
-import { type ExpensesPeriod, getPeriodStartSeconds } from "../../../shared/utils/utility";
+} from "@shared/db/schema";
+import { fromCents, toCents } from "@shared/utils/money";
+import { type ExpensesPeriod, getPeriodStartSeconds } from "@shared/utils/utility";
 import type { Expense, ExpenseInput } from "../types/expense";
 
 // Keyset cursor: the last row of the previous page in (date DESC, id DESC) order.

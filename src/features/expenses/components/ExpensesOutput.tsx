@@ -9,7 +9,7 @@ import {
 } from "react-native";
 
 import type { Expense } from "../types/expense";
-import { fonts } from "../../../shared/theme/fonts";
+import { fonts } from "@shared/theme/fonts";
 import { AnimatedExpenseItem } from "./AnimatedExpenseItem";
 
 import Animated, {

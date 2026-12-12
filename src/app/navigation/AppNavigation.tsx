@@ -12,19 +12,19 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import * as SplashScreen from "expo-splash-screen";
 import { useUniwind } from "uniwind";
 
-import { type Expense, Expenses, ManageExpense } from "../../features/expenses";
-import { Budget } from "../../features/budget";
-import { Settings } from "../../features/settings";
-import i18n from "../../shared/i18n/config";
-import BadgePlus from "../../assets/svgs/badge-plus.svg";
-import Banknote from "../../assets/svgs/banknote-arrow-down.svg";
-import Coins from "../../assets/svgs/hand-coins.svg";
-import SettingsIcon from "../../assets/svgs/settings.svg";
-import { getDatabase } from "../../shared/db/database";
-import { getLanguagePreference } from "../../shared/i18n/language";
-import { loadThemePreference } from "../../shared/theme/themePreference";
-import { fonts } from "../../shared/theme/fonts";
-import { useTheme } from "../../shared/theme/useTheme";
+import { type Expense, Expenses, ManageExpense } from "@features/expenses";
+import { Budget } from "@features/budget";
+import { Settings } from "@features/settings";
+import i18n from "@shared/i18n/config";
+import BadgePlus from "@assets/svgs/badge-plus.svg";
+import Banknote from "@assets/svgs/banknote-arrow-down.svg";
+import Coins from "@assets/svgs/hand-coins.svg";
+import SettingsIcon from "@assets/svgs/settings.svg";
+import { getDatabase } from "@shared/db/database";
+import { getLanguagePreference } from "@shared/i18n/language";
+import { loadThemePreference } from "@shared/theme/themePreference";
+import { fonts } from "@shared/theme/fonts";
+import { useTheme } from "@shared/theme/useTheme";
 
 export type RootStackParamList = {
   ExpensesOverview: { screen: keyof ExpensesOverviewParamList } | undefined;

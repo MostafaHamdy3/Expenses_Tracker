@@ -9,7 +9,7 @@ import AppNavigation from "./navigation/AppNavigation";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { QueryClientProvider } from "@tanstack/react-query";
-import { queryClient } from "../shared/api/queryClient";
+import { queryClient } from "@shared/api/queryClient";
 
 const StyledGestureHandlerRootView = withUniwind(GestureHandlerRootView);
 const StyledSafeAreaView = withUniwind(SafeAreaView);

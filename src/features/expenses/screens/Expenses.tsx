@@ -2,13 +2,13 @@ import React, { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 
 import { ExpensesOutput } from "../components/ExpensesOutput";
-import i18n from "../../../shared/i18n/config";
+import i18n from "@shared/i18n/config";
 import { useExpenses, useExpensesTotal } from "../hooks/useExpenses";
-import { NavigationHeader } from "../../../shared/components/NavigationHeader";
-import { Indicator } from "../../../shared/components/Indicator";
-import { ExpensesPeriod, formatCompactMoney } from "../../../shared/utils/utility";
-import { cn } from "../../../shared/utils/cn";
-import { fonts } from "../../../shared/theme/fonts";
+import { NavigationHeader } from "@shared/components/NavigationHeader";
+import { Indicator } from "@shared/components/Indicator";
+import { ExpensesPeriod, formatCompactMoney } from "@shared/utils/utility";
+import { cn } from "@shared/utils/cn";
+import { fonts } from "@shared/theme/fonts";
 
 const FILTERS: { period: ExpensesPeriod; label: string; fallBackText: string }[] = [
   { period: "all", label: "all", fallBackText: "noExpenses" },

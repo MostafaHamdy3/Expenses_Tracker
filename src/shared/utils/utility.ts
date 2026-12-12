@@ -1,4 +1,4 @@
-import { appLanguage } from "../i18n/resources";
+import { appLanguage } from "@shared/i18n/resources";
 
 export const CURRENCY_SYMBOL = appLanguage === "ar" ? "ج.م" : "EGP";
 

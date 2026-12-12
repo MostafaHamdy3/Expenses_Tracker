@@ -14,27 +14,27 @@ import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import DateTimePickerModal from "react-native-modal-datetime-picker";
 
-import i18n from "../../../shared/i18n/config";
-import { appLanguage, isRTL } from "../../../shared/i18n/resources";
-import { cn } from "../../../shared/utils/cn";
-import { fonts } from "../../../shared/theme/fonts";
-import { useTheme } from "../../../shared/theme/useTheme";
-import { CURRENCY_SYMBOL, getFormattedDate } from "../../../shared/utils/utility";
-import { EXPENSE_TITLE_MAX_LENGTH } from "../../../shared/db/schema";
+import i18n from "@shared/i18n/config";
+import { appLanguage, isRTL } from "@shared/i18n/resources";
+import { cn } from "@shared/utils/cn";
+import { fonts } from "@shared/theme/fonts";
+import { useTheme } from "@shared/theme/useTheme";
+import { CURRENCY_SYMBOL, getFormattedDate } from "@shared/utils/utility";
+import { EXPENSE_TITLE_MAX_LENGTH } from "@shared/db/schema";
 import type { Expense, ExpenseInput } from "../types/expense";
 import {
   useAddExpense,
   useDeleteExpense,
   useUpdateExpense,
 } from "../hooks/useExpenses";
-import type { ExpensesOverviewParamList, RootStackParamList } from "../../../app/navigation/AppNavigation";
-import { NavigationHeader } from "../../../shared/components/NavigationHeader";
-import { ConfirmModal } from "../../../shared/components/ConfirmModal";
-import { Button } from "../../../shared/components/Button";
-import Trash from "../../../assets/svgs/trash-2.svg";
-import Pen from "../../../assets/svgs/square-pen.svg";
-import CalendarDays from "../../../assets/svgs/calendar-days.svg";
-import ChevronRight from "../../../assets/svgs/chevron-right.svg";
+import type { ExpensesOverviewParamList, RootStackParamList } from "@app/navigation/AppNavigation";
+import { NavigationHeader } from "@shared/components/NavigationHeader";
+import { ConfirmModal } from "@shared/components/ConfirmModal";
+import { Button } from "@shared/components/Button";
+import Trash from "@assets/svgs/trash-2.svg";
+import Pen from "@assets/svgs/square-pen.svg";
+import CalendarDays from "@assets/svgs/calendar-days.svg";
+import ChevronRight from "@assets/svgs/chevron-right.svg";
 
 type ManageExpenseRouteProp =
   | RouteProp<RootStackParamList, "ManageExpense">

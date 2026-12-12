@@ -3,9 +3,9 @@ import { Text, View, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { formatCompactMoney, getFormattedDate } from "../../../shared/utils/utility";
-import type { RootStackParamList } from "../../../app/navigation/AppNavigation";
-import { fonts } from "../../../shared/theme/fonts";
+import { formatCompactMoney, getFormattedDate } from "@shared/utils/utility";
+import type { RootStackParamList } from "@app/navigation/AppNavigation";
+import { fonts } from "@shared/theme/fonts";
 import type { Expense } from "../types/expense";
 
 const textBase = `self-start text-mainColor ${fonts.medium}`;

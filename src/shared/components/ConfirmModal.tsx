@@ -2,8 +2,8 @@ import React from "react";
 import { Image, Modal, Pressable, Text, View } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 
-import i18n from "../i18n/config";
-import { fonts } from "../theme/fonts";
+import i18n from "@shared/i18n/config";
+import { fonts } from "@shared/theme/fonts";
 import { Button } from "./Button";
 
 type ConfirmModalProps = {
@@ -42,7 +42,7 @@ export const ConfirmModal = ({
           <View className="w-full justify-center items-center rounded-[20px] bg-bgContainer overflow-hidden">
             <View className="flex-col justify-center items-center p-5">
               <Image
-                source={require("../../assets/icons/exclamation.png")}
+                source={require("@assets/icons/exclamation.png")}
                 resizeMode="contain"
                 className="w-16 h-16 my-4"
               />

@@ -1,14 +1,14 @@
 import React from "react";
 import { Text, View } from "react-native";
 
-import i18n from "../../../shared/i18n/config";
-import { appLanguage } from "../../../shared/i18n/resources";
-import { fonts } from "../../../shared/theme/fonts";
-import { ConfirmModal } from "../../../shared/components/ConfirmModal";
-import { useBackupFlow } from "../../backup";
+import i18n from "@shared/i18n/config";
+import { appLanguage } from "@shared/i18n/resources";
+import { fonts } from "@shared/theme/fonts";
+import { ConfirmModal } from "@shared/components/ConfirmModal";
+import { useBackupFlow } from "@features/backup";
 import { SettingsRow } from "./SettingsRow";
-import Upload from "../../../assets/svgs/upload.svg";
-import Download from "../../../assets/svgs/download.svg";
+import Upload from "@assets/svgs/upload.svg";
+import Download from "@assets/svgs/download.svg";
 
 type BackupSectionProps = {
   sectionTitleStyle: string;

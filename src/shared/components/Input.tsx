@@ -1,7 +1,7 @@
 import React from "react";
 import { TextInput, View, Text, TextInputProps } from "react-native";
-import { cn } from "../utils/cn";
-import { fonts } from "../theme/fonts";
+import { cn } from "@shared/utils/cn";
+import { fonts } from "@shared/theme/fonts";
 
 type InputProps = {
   label?: string;

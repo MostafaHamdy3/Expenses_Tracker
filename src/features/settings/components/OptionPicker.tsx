@@ -3,10 +3,10 @@ import { Text, TouchableOpacity } from 'react-native'
 import { BottomSheetBackdrop, BottomSheetModal, BottomSheetView } from '@gorhom/bottom-sheet';
 import { withUniwind } from 'uniwind';
 
-import { cn } from '../../../shared/utils/cn';
-import { fonts } from '../../../shared/theme/fonts';
-import { useTheme } from '../../../shared/theme/useTheme';
-import Check from '../../../assets/svgs/check.svg';
+import { cn } from '@shared/utils/cn';
+import { fonts } from '@shared/theme/fonts';
+import { useTheme } from '@shared/theme/useTheme';
+import Check from '@assets/svgs/check.svg';
 
 export type PickerOption<T extends string> = { value: T, label: () => string };
 

@@ -1,4 +1,4 @@
-import { isRTL } from "../i18n/resources";
+import { isRTL } from "@shared/i18n/resources";
 
 // Arabic text uses Tajawal and English text Source Sans 3. Direction is set natively
 // before React starts, so the choice is made once. Numbers use font-num-medium / font-num-bold.

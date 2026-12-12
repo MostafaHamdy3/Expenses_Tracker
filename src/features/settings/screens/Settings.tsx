@@ -3,11 +3,11 @@ import { ScrollView, Text, View } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 
-import i18n from "../../../shared/i18n/config";
-import { fonts } from "../../../shared/theme/fonts";
-import type { RootStackParamList } from "../../../app/navigation/AppNavigation";
-import { useBudget } from "../../budget";
-import { NavigationHeader } from "../../../shared/components/NavigationHeader";
+import i18n from "@shared/i18n/config";
+import { fonts } from "@shared/theme/fonts";
+import type { RootStackParamList } from "@app/navigation/AppNavigation";
+import { useBudget } from "@features/budget";
+import { NavigationHeader } from "@shared/components/NavigationHeader";
 import { SettingsRow } from "../components/SettingsRow";
 import BackupSection from "../components/BackupSection";
 import OptionPicker, {
@@ -19,18 +19,18 @@ import {
   applyLanguagePreference,
   getLanguagePreference,
   languageNames,
-} from "../../../shared/i18n/language";
+} from "@shared/i18n/language";
 import {
   type ThemePreference,
   applyThemePreference,
   getThemePreference,
-} from "../../../shared/theme/themePreference";
-import { formatMoney } from "../../../shared/utils/utility";
+} from "@shared/theme/themePreference";
+import { formatMoney } from "@shared/utils/utility";
 import appConfig from "../../../../app.json";
-import Banknote from "../../../assets/svgs/banknote-arrow-down.svg";
-import Languages from "../../../assets/svgs/languages.svg";
-import SunMoon from "../../../assets/svgs/sun-moon.svg";
-import Info from "../../../assets/svgs/info.svg";
+import Banknote from "@assets/svgs/banknote-arrow-down.svg";
+import Languages from "@assets/svgs/languages.svg";
+import SunMoon from "@assets/svgs/sun-moon.svg";
+import Info from "@assets/svgs/info.svg";
 
 const sectionTitle = `text-[14px] text-placeholderColor ${fonts.medium} mt-3 mb-1.5 mx-1`;
 const section =

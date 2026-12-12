@@ -3,7 +3,7 @@ import {
   MAX_AMOUNT_CENTS,
   MAX_DATE_SECONDS,
   MIN_DATE_SECONDS,
-} from "../../../shared/db/schema";
+} from "@shared/db/schema";
 import {
   BackupError,
   type BackupData,

@@ -13,7 +13,7 @@ import {
   fetchExpensesTotal,
   updateExpense,
 } from "../api/expenses";
-import type { ExpensesPeriod } from "../../../shared/utils/utility";
+import type { ExpensesPeriod } from "@shared/utils/utility";
 
 export const expenseKeys = {
   all: ["expenses"] as const,

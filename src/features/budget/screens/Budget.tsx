@@ -5,24 +5,24 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import { SvgProps } from 'react-native-svg'
 
-import i18n from '../../../shared/i18n/config'
-import { appLanguage } from '../../../shared/i18n/resources'
-import { formatMoney } from '../../../shared/utils/utility'
-import { cn } from '../../../shared/utils/cn'
-import { fonts } from '../../../shared/theme/fonts'
-import { useTheme } from '../../../shared/theme/useTheme'
-import { ThemeColor } from '../../../shared/theme/colors'
-import type { RootStackParamList } from '../../../app/navigation/AppNavigation'
-import { useExpensesTotal } from '../../expenses'
+import i18n from '@shared/i18n/config'
+import { appLanguage } from '@shared/i18n/resources'
+import { formatMoney } from '@shared/utils/utility'
+import { cn } from '@shared/utils/cn'
+import { fonts } from '@shared/theme/fonts'
+import { useTheme } from '@shared/theme/useTheme'
+import { ThemeColor } from '@shared/theme/colors'
+import type { RootStackParamList } from '@app/navigation/AppNavigation'
+import { useExpensesTotal } from '@features/expenses'
 import { useBudget } from '../hooks/useBudget'
 import AddOrUpdateBudget, { AddOrUpdateBudgetHandle } from '../components/AddOrUpdateBudget'
-import { NavigationHeader } from '../../../shared/components/NavigationHeader'
-import { Button } from '../../../shared/components/Button'
-import { Indicator } from '../../../shared/components/Indicator'
-import Edit from '../../../assets/svgs/square-pen.svg'
-import Banknote from '../../../assets/svgs/banknote-arrow-down.svg'
-import Coins from '../../../assets/svgs/hand-coins.svg'
-import TrendingUp from '../../../assets/svgs/trending-up.svg'
+import { NavigationHeader } from '@shared/components/NavigationHeader'
+import { Button } from '@shared/components/Button'
+import { Indicator } from '@shared/components/Indicator'
+import Edit from '@assets/svgs/square-pen.svg'
+import Banknote from '@assets/svgs/banknote-arrow-down.svg'
+import Coins from '@assets/svgs/hand-coins.svg'
+import TrendingUp from '@assets/svgs/trending-up.svg'
 
 type BudgetStatus = 'onTrack' | 'spendingFast' | 'overBudget';
 
@@ -118,7 +118,7 @@ const Budget = () => {
   const renderEmptyState = () => (
     <View className={`${card} items-center px-6 py-8`}>
       <Image
-        source={require('../../../assets/icons/specify_budget.jpg')}
+        source={require('@assets/icons/specify_budget.jpg')}
         className="w-36 h-36 rounded-3xl"
       />
       <Text className={`text-[20px] text-mainColor text-center ${fonts.bold} mt-6`}>

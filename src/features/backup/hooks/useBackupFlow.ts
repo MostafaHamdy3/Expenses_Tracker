@@ -1,6 +1,6 @@
 import { Alert } from "react-native";
 
-import i18n from "../../../shared/i18n/config";
+import i18n from "@shared/i18n/config";
 import { BackupError } from "../types/backup";
 import { isBackupStale } from "../utils/backupReminder";
 import {

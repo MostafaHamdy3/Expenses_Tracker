@@ -1,6 +1,6 @@
 import React from "react";
 import { ActivityIndicator, View } from "react-native";
-import { cn } from "../utils/cn";
+import { cn } from "@shared/utils/cn";
 
 type IndicatorProps = {
   size?: "small" | "large";

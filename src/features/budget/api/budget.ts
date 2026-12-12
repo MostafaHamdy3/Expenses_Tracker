@@ -1,6 +1,6 @@
-import { MAX_AMOUNT_CENTS } from "../../../shared/db/schema";
-import { getSetting, setSetting } from "../../../shared/db/settings";
-import { fromCents, toCents } from "../../../shared/utils/money";
+import { MAX_AMOUNT_CENTS } from "@shared/db/schema";
+import { getSetting, setSetting } from "@shared/db/settings";
+import { fromCents, toCents } from "@shared/utils/money";
 
 // The budget is stored in cents, like expense amounts.
 const parseBudgetCents = (value: string | null): number => {

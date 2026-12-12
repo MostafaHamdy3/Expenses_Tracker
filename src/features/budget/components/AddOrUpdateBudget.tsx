@@ -16,13 +16,13 @@ import {
 } from "@gorhom/bottom-sheet";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import i18n from "../../../shared/i18n/config";
-import { cn } from "../../../shared/utils/cn";
-import { fonts } from "../../../shared/theme/fonts";
-import { useTheme } from "../../../shared/theme/useTheme";
+import i18n from "@shared/i18n/config";
+import { cn } from "@shared/utils/cn";
+import { fonts } from "@shared/theme/fonts";
+import { useTheme } from "@shared/theme/useTheme";
 import { useSaveBudget } from "../hooks/useBudget";
-import { CURRENCY_SYMBOL } from "../../../shared/utils/utility";
-import { Button } from "../../../shared/components/Button";
+import { CURRENCY_SYMBOL } from "@shared/utils/utility";
+import { Button } from "@shared/components/Button";
 
 type AddOrUpdateBudgetProps = {
   userBudget: number;

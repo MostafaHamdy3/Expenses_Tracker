@@ -1,8 +1,8 @@
 import React from "react";
 import { TouchableOpacity, Text } from "react-native"
 import { Indicator } from "./Indicator";
-import { cn } from "../utils/cn";
-import { fonts } from "../theme/fonts";
+import { cn } from "@shared/utils/cn";
+import { fonts } from "@shared/theme/fonts";
 
 type ButtonProps = {
   btnText: string;

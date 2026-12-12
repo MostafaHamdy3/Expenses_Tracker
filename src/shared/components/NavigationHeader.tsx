@@ -2,11 +2,11 @@ import React from 'react'
 import { Pressable, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native';
 
-import { isRTL } from '../i18n/resources';
-import i18n from '../i18n/config';
-import { fonts } from '../theme/fonts';
-import { useTheme } from '../theme/useTheme';
-import ArrowBack from '../../assets/svgs/arrow-right.svg';
+import { isRTL } from '@shared/i18n/resources';
+import i18n from '@shared/i18n/config';
+import { fonts } from '@shared/theme/fonts';
+import { useTheme } from '@shared/theme/useTheme';
+import ArrowBack from '@assets/svgs/arrow-right.svg';
 
 type NavigationHeaderProps = {
   title: string;

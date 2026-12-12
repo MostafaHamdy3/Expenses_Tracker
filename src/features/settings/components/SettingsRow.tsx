@@ -2,11 +2,11 @@ import React from 'react'
 import { ActivityIndicator, Text, TouchableOpacity } from 'react-native'
 import type { SvgProps } from 'react-native-svg'
 
-import { isRTL } from '../../../shared/i18n/resources'
-import { cn } from '../../../shared/utils/cn'
-import { fonts } from '../../../shared/theme/fonts'
-import { useTheme } from '../../../shared/theme/useTheme'
-import ChevronRight from '../../../assets/svgs/chevron-right.svg'
+import { isRTL } from '@shared/i18n/resources'
+import { cn } from '@shared/utils/cn'
+import { fonts } from '@shared/theme/fonts'
+import { useTheme } from '@shared/theme/useTheme'
+import ChevronRight from '@assets/svgs/chevron-right.svg'
 
 type SettingsRowProps = {
   Icon: React.FC<SvgProps>;
