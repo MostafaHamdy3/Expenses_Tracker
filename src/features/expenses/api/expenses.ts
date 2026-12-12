@@ -1,109 +1,134 @@
+import { getDatabase } from "../../../shared/db/database";
 import {
-  getDocs,
-  query,
-  collection,
-  addDoc,
-  doc,
-  updateDoc,
-  where,
-  deleteDoc,
-  orderBy,
-  limit,
-  startAfter,
-  getAggregateFromServer,
-  sum,
-  QueryConstraint,
-  QueryDocumentSnapshot,
-} from "firebase/firestore";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+  EXPENSE_TITLE_MAX_LENGTH,
+  MAX_AMOUNT_CENTS,
+  MAX_DATE_SECONDS,
+  MIN_DATE_SECONDS,
+} from "../../../shared/db/schema";
+import { fromCents, toCents } from "../../../shared/utils/money";
+import { type ExpensesPeriod, getPeriodStartSeconds } from "../../../shared/utils/utility";
+import type { Expense, ExpenseInput } from "../types/expense";
 
-import { ExpenseItemProps } from "../components/ExpenseItem";
-import { db } from "../../../shared/config/firebase";
-import { ExpensesPeriod, getPeriodStartSeconds } from "../../../shared/utils/utility";
-
-export interface ExpenseItemWithId extends ExpenseItemProps {
-  id: string;
-}
+// Keyset cursor: the last row of the previous page in (date DESC, id DESC) order.
+export type ExpensesCursor = { dateSeconds: number; id: number };
 
 export type ExpensesPage = {
-  expenses: ExpenseItemWithId[];
-  lastVisible: QueryDocumentSnapshot | null;
-  hasMore: boolean;
+  expenses: Expense[];
+  nextCursor: ExpensesCursor | null;
 };
 
-const PAGE_SIZE = 10;
-const expensesCollection = collection(db, "expenses");
+type ExpenseRow = {
+  id: number;
+  title: string;
+  amount_cents: number;
+  date_seconds: number;
+};
 
-const buildExpensesQuery = (userId: string, period: ExpensesPeriod) => {
-  const constraints: QueryConstraint[] = [where("userId", "==", userId)];
-  const periodStart = getPeriodStartSeconds(period);
-  if (periodStart !== null) {
-    constraints.push(where("date.seconds", ">=", periodStart));
+const PAGE_SIZE = 20;
+
+const toExpense = (row: ExpenseRow): Expense => ({
+  id: row.id,
+  title: row.title,
+  amount: fromCents(row.amount_cents),
+  date: { seconds: row.date_seconds },
+});
+
+// Narrows user input to exactly what the table accepts; throws a translation key otherwise.
+const toRowValues = (input: ExpenseInput) => {
+  const title = input.title.trim();
+  const amountCents = toCents(input.amount);
+  const dateSeconds = Math.floor(input.date.seconds);
+
+  if (title.length === 0 || title.length > EXPENSE_TITLE_MAX_LENGTH) {
+    throw new Error("titleError");
   }
-  constraints.push(orderBy("date.seconds", "desc"));
-  return query(expensesCollection, ...constraints);
+  if (!Number.isFinite(amountCents) || amountCents <= 0 || amountCents > MAX_AMOUNT_CENTS) {
+    throw new Error("amountError");
+  }
+  if (!Number.isFinite(dateSeconds) || dateSeconds < MIN_DATE_SECONDS || dateSeconds > MAX_DATE_SECONDS) {
+    throw new Error("dateError");
+  }
+  return { title, amountCents, dateSeconds };
 };
 
-const mapExpenses = (docs: QueryDocumentSnapshot[]) =>
-  docs.map((doc) => ({ ...doc.data(), id: doc.id })) as ExpenseItemWithId[];
+const periodFilter = (period: ExpensesPeriod) => {
+  const periodStart = getPeriodStartSeconds(period);
+  return periodStart === null
+    ? { clause: "", params: [] as number[] }
+    : { clause: "date_seconds >= ?", params: [periodStart] };
+};
 
 export const fetchExpensesPage = async (
   period: ExpensesPeriod,
-  cursor: QueryDocumentSnapshot | null,
+  cursor: ExpensesCursor | null,
 ): Promise<ExpensesPage> => {
-  const userId = await AsyncStorage.getItem("userId");
-  if (!userId) return { expenses: [], lastVisible: null, hasMore: false };
+  const db = await getDatabase();
+  const conditions: string[] = [];
+  const params: number[] = [];
 
-  const constraints: QueryConstraint[] = cursor
-    ? [startAfter(cursor), limit(PAGE_SIZE)]
-    : [limit(PAGE_SIZE)];
-  const data = await getDocs(
-    query(buildExpensesQuery(userId, period), ...constraints),
+  const filter = periodFilter(period);
+  if (filter.clause) {
+    conditions.push(filter.clause);
+    params.push(...filter.params);
+  }
+  if (cursor) {
+    // Row-value comparison walks the (date_seconds, id) index without OFFSET scans.
+    conditions.push("(date_seconds, id) < (?, ?)");
+    params.push(cursor.dateSeconds, cursor.id);
+  }
+
+  const where = conditions.length ? `WHERE ${conditions.join(" AND ")}` : "";
+  // Fetch one extra row to know whether another page exists.
+  const rows = await db.getAllAsync<ExpenseRow>(
+    `SELECT id, title, amount_cents, date_seconds FROM expenses ${where}
+     ORDER BY date_seconds DESC, id DESC LIMIT ?`,
+    [...params, PAGE_SIZE + 1],
   );
+
+  const hasMore = rows.length > PAGE_SIZE;
+  const pageRows = hasMore ? rows.slice(0, PAGE_SIZE) : rows;
+  const last = pageRows[pageRows.length - 1];
+
   return {
-    expenses: mapExpenses(data.docs),
-    lastVisible: data.docs[data.docs.length - 1] ?? null,
-    hasMore: data.docs.length === PAGE_SIZE,
+    expenses: pageRows.map(toExpense),
+    nextCursor: hasMore && last ? { dateSeconds: last.date_seconds, id: last.id } : null,
   };
 };
 
-export const fetchExpensesTotal = async (
-  period: ExpensesPeriod,
-): Promise<number> => {
-  const userId = await AsyncStorage.getItem("userId");
-  if (!userId) return 0;
-  const snapshot = await getAggregateFromServer(
-    buildExpensesQuery(userId, period),
-    { total: sum("amount") },
+export const fetchExpensesTotal = async (period: ExpensesPeriod): Promise<number> => {
+  const db = await getDatabase();
+  const filter = periodFilter(period);
+  const row = await db.getFirstAsync<{ total: number | null }>(
+    `SELECT SUM(amount_cents) AS total FROM expenses ${filter.clause ? `WHERE ${filter.clause}` : ""}`,
+    filter.params,
   );
-  return snapshot.data().total ?? 0;
+  return fromCents(row?.total ?? 0);
 };
 
-export const addExpense = async (expenseData: ExpenseItemProps) => {
-  const userId = await AsyncStorage.getItem("userId");
-  if (!userId) throw new Error("No user logged in");
-  await addDoc(expensesCollection, {
-    userId,
-    title: expenseData.title,
-    amount: expenseData.amount,
-    date: expenseData.date,
-  });
+export const addExpense = async (input: ExpenseInput): Promise<void> => {
+  const db = await getDatabase();
+  const { title, amountCents, dateSeconds } = toRowValues(input);
+  await db.runAsync(
+    "INSERT INTO expenses (title, amount_cents, date_seconds) VALUES (?, ?, ?)",
+    title,
+    amountCents,
+    dateSeconds,
+  );
 };
 
-export const updateExpense = async ({
-  id,
-  data,
-}: {
-  id: string;
-  data: ExpenseItemProps;
-}) => {
-  await updateDoc(doc(db, "expenses", id), {
-    title: data.title,
-    amount: data.amount,
-    date: data.date,
-  });
+export const updateExpense = async ({ id, data }: { id: number; data: ExpenseInput }): Promise<void> => {
+  const db = await getDatabase();
+  const { title, amountCents, dateSeconds } = toRowValues(data);
+  await db.runAsync(
+    "UPDATE expenses SET title = ?, amount_cents = ?, date_seconds = ? WHERE id = ?",
+    title,
+    amountCents,
+    dateSeconds,
+    id,
+  );
 };
 
-export const deleteExpense = async (id: string) => {
-  await deleteDoc(doc(db, "expenses", id));
+export const deleteExpense = async (id: number): Promise<void> => {
+  const db = await getDatabase();
+  await db.runAsync("DELETE FROM expenses WHERE id = ?", id);
 };

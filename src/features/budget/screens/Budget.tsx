@@ -12,9 +12,9 @@ import { cn } from '../../../shared/utils/cn'
 import { fonts } from '../../../shared/theme/fonts'
 import { useTheme } from '../../../shared/theme/useTheme'
 import { ThemeColor } from '../../../shared/theme/colors'
-import { RootStackParamList } from '../../../app/navigation/AppNavigation'
-import { useExpensesTotal } from '../../expenses/hooks/useExpenses'
-import { useUserBudget } from '../../../shared/hooks/useUser'
+import type { RootStackParamList } from '../../../app/navigation/AppNavigation'
+import { useExpensesTotal } from '../../expenses'
+import { useBudget } from '../hooks/useBudget'
 import AddOrUpdateBudget, { AddOrUpdateBudgetHandle } from '../components/AddOrUpdateBudget'
 import { NavigationHeader } from '../../../shared/components/NavigationHeader'
 import { Button } from '../../../shared/components/Button'
@@ -78,7 +78,7 @@ const StatTile = ({ Icon, label, value, onPress }: StatTileProps) => {
 
 const Budget = () => {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const { data: userBudget = 0, isPending: budgetPending } = useUserBudget();
+  const { data: userBudget = 0, isPending: budgetPending } = useBudget();
   const { data: spent = 0 } = useExpensesTotal('month');
   const { getThemeColor } = useTheme();
 

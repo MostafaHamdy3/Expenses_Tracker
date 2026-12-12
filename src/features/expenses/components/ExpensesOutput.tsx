@@ -8,7 +8,7 @@ import {
   ActivityIndicator,
 } from "react-native";
 
-import { ExpenseItemProps } from "./ExpenseItem";
+import type { Expense } from "../types/expense";
 import { fonts } from "../../../shared/theme/fonts";
 import { AnimatedExpenseItem } from "./AnimatedExpenseItem";
 
@@ -17,17 +17,19 @@ import Animated, {
   useSharedValue,
 } from "react-native-reanimated";
 
-interface ExpensesOutputProps {
-  expenses: ExpenseItemProps[];
+type ExpensesOutputProps = {
+  expenses: Expense[];
   fallBackText: string;
   refreshing: boolean;
   onRefresh: () => void;
   onEndReached: () => void;
   isLoadingMore: boolean;
-}
+};
 
-const AnimatedFlatList = Animated.createAnimatedComponent(FlatList<ExpenseItemProps>);
+const AnimatedFlatList = Animated.createAnimatedComponent(FlatList<Expense>);
 const ITEM_HEIGHT = 70;
+
+const keyExtractor = (item: Expense) => String(item.id);
 
 export const ExpensesOutput = ({
   expenses,
@@ -43,7 +45,7 @@ export const ExpensesOutput = ({
     scrollY.value = event.contentOffset.y;
   }});
 
-  const renderItem: ListRenderItem<ExpenseItemProps> = useCallback(({ item, index }) => {
+  const renderItem: ListRenderItem<Expense> = useCallback(({ item, index }) => {
     const itemPosition = index * ITEM_HEIGHT + 60;
 
     return (
@@ -58,7 +60,7 @@ export const ExpensesOutput = ({
   return (
     <AnimatedFlatList
       data={expenses}
-      keyExtractor={(item: ExpenseItemProps) => item.id}
+      keyExtractor={keyExtractor}
       renderItem={renderItem}
       onScroll={scrollHandler}
       scrollEventThrottle={16}

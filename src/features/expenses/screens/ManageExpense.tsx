@@ -9,25 +9,25 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from "react-native";
-import { RouteProp, useNavigation, useRoute } from "@react-navigation/native";
-import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { type RouteProp, useNavigation, useRoute } from "@react-navigation/native";
+import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import DateTimePickerModal from "react-native-modal-datetime-picker";
 
-import { ExpenseItemProps } from "../components/ExpenseItem";
 import i18n from "../../../shared/i18n/config";
 import { appLanguage, isRTL } from "../../../shared/i18n/resources";
 import { cn } from "../../../shared/utils/cn";
 import { fonts } from "../../../shared/theme/fonts";
 import { useTheme } from "../../../shared/theme/useTheme";
 import { CURRENCY_SYMBOL, getFormattedDate } from "../../../shared/utils/utility";
-import { ExpenseItemWithId } from "../api/expenses";
+import { EXPENSE_TITLE_MAX_LENGTH } from "../../../shared/db/schema";
+import type { Expense, ExpenseInput } from "../types/expense";
 import {
   useAddExpense,
   useDeleteExpense,
   useUpdateExpense,
 } from "../hooks/useExpenses";
-import { ExpensesOverviewParamList, RootStackParamList } from "../../../app/navigation/AppNavigation";
+import type { ExpensesOverviewParamList, RootStackParamList } from "../../../app/navigation/AppNavigation";
 import { NavigationHeader } from "../../../shared/components/NavigationHeader";
 import { ConfirmModal } from "../../../shared/components/ConfirmModal";
 import { Button } from "../../../shared/components/Button";
@@ -41,7 +41,7 @@ type ManageExpenseRouteProp =
   | RouteProp<ExpensesOverviewParamList, "AddExpenses">;
 
 const DAY_SECONDS = 24 * 60 * 60;
-const TITLE_MAX_LENGTH = 30;
+const TITLE_MAX_LENGTH = EXPENSE_TITLE_MAX_LENGTH;
 
 // Dates are kept as local "YYYY-MM-DD" strings, like getFormattedDate returns.
 const todayString = () => getFormattedDate(Date.now() / 1000);
@@ -70,7 +70,7 @@ const chevronStyle = { transform: [{ rotate: isRTL() ? "180deg" : "0deg" }] };
 export const ManageExpense = () => {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const route = useRoute<ManageExpenseRouteProp>();
-  const params = route.params as { data?: ExpenseItemWithId } | undefined;
+  const params = route.params as { data?: Expense } | undefined;
   const data = params?.data;
   const isEdit = !!data;
 
@@ -137,10 +137,11 @@ export const ManageExpense = () => {
   };
 
   const onConfirm = async () => {
-    const expenseData: ExpenseItemProps = {
+    const expenseData: ExpenseInput = {
       title: expenseTitle.trim(),
       amount: parseFloat(expenseAmount),
-      date: { seconds: new Date(expenseDate).getTime() / 1000 },
+      // Local midnight of the picked day ("YYYY-MM-DD" alone would parse as UTC).
+      date: { seconds: Math.floor(toLocalDate(expenseDate).getTime() / 1000) },
     };
 
     const isValidTitle = expenseData.title.length > 0;

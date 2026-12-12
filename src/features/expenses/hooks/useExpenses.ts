@@ -1,4 +1,3 @@
-import { QueryDocumentSnapshot } from "firebase/firestore";
 import {
   useInfiniteQuery,
   useMutation,
@@ -7,13 +6,14 @@ import {
 } from "@tanstack/react-query";
 
 import {
+  type ExpensesCursor,
   addExpense,
   deleteExpense,
   fetchExpensesPage,
   fetchExpensesTotal,
   updateExpense,
 } from "../api/expenses";
-import { ExpensesPeriod } from "../../../shared/utils/utility";
+import type { ExpensesPeriod } from "../../../shared/utils/utility";
 
 export const expenseKeys = {
   all: ["expenses"] as const,
@@ -25,10 +25,8 @@ export const useExpenses = (period: ExpensesPeriod) => {
   const result = useInfiniteQuery({
     queryKey: expenseKeys.list(period),
     queryFn: ({ pageParam }) => fetchExpensesPage(period, pageParam),
-    initialPageParam: null as QueryDocumentSnapshot | null,
-    getNextPageParam: (lastPage) =>
-      lastPage.hasMore ? lastPage.lastVisible : undefined,
-    structuralSharing: false,
+    initialPageParam: null as ExpensesCursor | null,
+    getNextPageParam: (lastPage) => lastPage.nextCursor ?? undefined,
   });
   const expenses = result.data?.pages.flatMap((page) => page.expenses) ?? [];
   return { ...result, expenses };

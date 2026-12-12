@@ -48,10 +48,7 @@ export const Expenses = () => {
 
   return (
     <View className="flex-1 bg-bgScreen">
-      <NavigationHeader
-        title={i18n.t("Expenses")}
-        showLogoutIcon={true}
-      />
+      <NavigationHeader title={i18n.t("Expenses")} />
       <View className="flex-row justify-between items-center mx-4 mt-4 mb-2 gap-2">
         <View className="flex-row gap-1.5">
           {FILTERS.map((filter) => {
@@ -79,7 +76,7 @@ export const Expenses = () => {
       ) : (
         <ExpensesOutput
           expenses={expenses}
-          fallBackText={i18n.t(activeFilter.fallBackText)}
+          fallBackText={i18n.t(activeFilter?.fallBackText ?? "noExpenses")}
           refreshing={refreshing}
           onRefresh={onRefresh}
           onEndReached={onEndReached}
