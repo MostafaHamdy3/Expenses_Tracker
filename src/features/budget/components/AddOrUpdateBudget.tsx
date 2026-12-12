@@ -73,7 +73,7 @@ const AddOrUpdateBudget = forwardRef<AddOrUpdateBudgetHandle, AddOrUpdateBudgetP
         await saveUserBudget(amount);
         dismiss();
       } catch (err) {
-        console.log('saveUserBudget ERROR ==>', err);
+        if (__DEV__) console.warn('saveUserBudget failed', err);
       }
     };
 
@@ -151,5 +151,7 @@ const AddOrUpdateBudget = forwardRef<AddOrUpdateBudgetHandle, AddOrUpdateBudgetP
     );
   },
 );
+
+AddOrUpdateBudget.displayName = 'AddOrUpdateBudget';
 
 export default AddOrUpdateBudget;

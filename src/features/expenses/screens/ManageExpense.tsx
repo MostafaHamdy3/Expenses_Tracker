@@ -119,7 +119,7 @@ export const ManageExpense = () => {
       setShowDeleteConf(false);
       navigation.goBack();
     } catch (err) {
-      console.log('deleteExpense ERROR ==>', err);
+      if (__DEV__) console.warn('deleteExpense failed', err);
     }
   };
 
@@ -151,13 +151,15 @@ export const ManageExpense = () => {
     if (!isValidTitle || !isValidAmount) return;
 
     try {
-      data
-        ? await updateExpense.mutateAsync({ id: data.id, data: expenseData })
-        : await addExpense.mutateAsync(expenseData);
+      if (data) {
+        await updateExpense.mutateAsync({ id: data.id, data: expenseData });
+      } else {
+        await addExpense.mutateAsync(expenseData);
+      }
       resetForm();
       navigation.navigate('ExpensesOverview', { screen: 'Expenses' });
     } catch (err) {
-      console.log(data ? 'updateExpense ERROR ==>' : 'addExpense ERROR ==>', err);
+      if (__DEV__) console.warn(data ? 'updateExpense failed' : 'addExpense failed', err);
     }
   };
 

@@ -19,7 +19,7 @@ export const loadThemePreference = async () => {
       Uniwind.setTheme(preference);
     }
   } catch (err) {
-    console.log('loadThemePreference ERROR ==>', err);
+    if (__DEV__) console.warn('loadThemePreference failed', err);
   }
 };
 
@@ -28,6 +28,6 @@ export const applyThemePreference = async (preference: ThemePreference) => {
   try {
     await AsyncStorage.setItem(THEME_KEY, preference);
   } catch (err) {
-    console.log('applyThemePreference ERROR ==>', err);
+    if (__DEV__) console.warn('applyThemePreference failed', err);
   }
 };

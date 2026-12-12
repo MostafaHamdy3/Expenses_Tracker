@@ -44,11 +44,14 @@ export const ExpensesOutput = ({
     },
   });
 
-  const renderItem: ListRenderItem<Expense> = useCallback(({ item, index }) => {
-    const itemPosition = index * ITEM_HEIGHT + 60;
+  const renderItem: ListRenderItem<Expense> = useCallback(
+    ({ item, index }) => {
+      const itemPosition = index * ITEM_HEIGHT + 60;
 
-    return <AnimatedExpenseItem item={item} itemPosition={itemPosition} scrollY={scrollY} />;
-  }, []);
+      return <AnimatedExpenseItem item={item} itemPosition={itemPosition} scrollY={scrollY} />;
+    },
+    [scrollY],
+  );
 
   return (
     <AnimatedFlatList
