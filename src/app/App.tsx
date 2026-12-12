@@ -5,7 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { withUniwind } from 'uniwind';
 
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
-import AppNavigation from './navigation/AppNavigation';
+import { AppNavigator } from './navigation/AppNavigator';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { QueryClientProvider } from '@tanstack/react-query';
@@ -21,7 +21,7 @@ export default function App() {
         <StatusBar style="auto" />
         <StyledSafeAreaView edges={['bottom']} className="flex-1 bg-bgScreen">
           <BottomSheetModalProvider>
-            <AppNavigation />
+            <AppNavigator />
           </BottomSheetModalProvider>
         </StyledSafeAreaView>
       </StyledGestureHandlerRootView>

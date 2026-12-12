@@ -8,11 +8,12 @@ import {
   ActivityIndicator,
 } from 'react-native';
 
-import type { Expense } from '../types/expense';
-import { fonts } from '@shared/theme/fonts';
-import { AnimatedExpenseItem } from './AnimatedExpenseItem';
+import Animated from 'react-native-reanimated';
 
-import Animated, { useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated';
+import { fonts } from '@shared/theme/fonts';
+import type { Expense } from '../types/expense';
+import { useScrollOffset } from '../hooks/useScrollOffset';
+import { AnimatedExpenseItem } from './AnimatedExpenseItem';
 
 type ExpensesOutputProps = {
   expenses: Expense[];
@@ -36,13 +37,7 @@ export const ExpensesOutput = ({
   onEndReached,
   isLoadingMore,
 }: ExpensesOutputProps) => {
-  const scrollY = useSharedValue(0);
-
-  const scrollHandler = useAnimatedScrollHandler({
-    onScroll: (event) => {
-      scrollY.value = event.contentOffset.y;
-    },
-  });
+  const { scrollY, scrollHandler } = useScrollOffset();
 
   const renderItem: ListRenderItem<Expense> = useCallback(
     ({ item, index }) => {

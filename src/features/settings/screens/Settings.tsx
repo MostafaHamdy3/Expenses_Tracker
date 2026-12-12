@@ -1,78 +1,36 @@
-import React, { useRef, useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import React from 'react';
+import { ScrollView, View } from 'react-native';
 
 import i18n from '@shared/i18n/config';
-import { fonts } from '@shared/theme/fonts';
-import type { RootStackParamList } from '@app/navigation/AppNavigation';
-import { useBudget } from '@features/budget';
 import { NavigationHeader } from '@shared/components/NavigationHeader';
-import { SettingsRow } from '../components/SettingsRow';
-import BackupSection from '../components/BackupSection';
-import OptionPicker, {
-  type OptionPickerHandle,
-  type PickerOption,
-} from '../components/OptionPicker';
-import {
-  type LanguagePreference,
-  applyLanguagePreference,
-  getLanguagePreference,
-  languageNames,
-} from '@shared/i18n/language';
-import {
-  type ThemePreference,
-  applyThemePreference,
-  getThemePreference,
-} from '@shared/theme/themePreference';
-import { formatMoney } from '@shared/utils/utility';
-import appConfig from '../../../../app.json';
 import Banknote from '@assets/svgs/banknote-arrow-down.svg';
 import Languages from '@assets/svgs/languages.svg';
 import SunMoon from '@assets/svgs/sun-moon.svg';
 import Info from '@assets/svgs/info.svg';
-
-const sectionTitle = `text-[14px] text-placeholderColor ${fonts.medium} mt-3 mb-1.5 mx-1`;
-const section = 'bg-bgContainer border border-borderColor rounded-xl overflow-hidden';
-
-const languageOptions: PickerOption<LanguagePreference>[] = [
-  { value: 'system', label: () => i18n.t('deviceLanguage') },
-  { value: 'ar', label: () => languageNames.ar },
-  { value: 'en', label: () => languageNames.en },
-];
-
-const themeOptions: PickerOption<ThemePreference>[] = [
-  { value: 'system', label: () => i18n.t('systemTheme') },
-  { value: 'light', label: () => i18n.t('lightTheme') },
-  { value: 'dark', label: () => i18n.t('darkTheme') },
-];
+import BackupSection from '../components/BackupSection';
+import OptionPicker from '../components/OptionPicker';
+import { SettingsRow } from '../components/SettingsRow';
+import { SettingsSection } from '../components/SettingsSection';
+import { languageOptions, themeOptions } from '../data/settingsOptions';
+import { useSettingsScreen } from '../hooks/useSettingsScreen';
 
 const Settings = () => {
-  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const { data: userBudget = 0 } = useBudget();
-
-  const [language, setLanguage] = useState<LanguagePreference>(getLanguagePreference);
-
-  const [theme, setTheme] = useState<ThemePreference>(getThemePreference);
-
-  const languagePickerRef = useRef<OptionPickerHandle>(null);
-  const themePickerRef = useRef<OptionPickerHandle>(null);
-
-  const changeLanguageHandler = async (selected: LanguagePreference) => {
-    if (selected === language) return;
-    setLanguage(selected);
-    await applyLanguagePreference(selected);
-  };
-
-  const changeThemeHandler = async (selected: ThemePreference) => {
-    if (selected === theme) return;
-    setTheme(selected);
-    await applyThemePreference(selected);
-  };
-
-  const budgetHandler = () => {
-    navigation.navigate('ExpensesOverview', { screen: 'Budget' });
-  };
+  const {
+    budgetLabel,
+    hasBudget,
+    goToBudget,
+    language,
+    languageLabel,
+    languagePickerRef,
+    openLanguagePicker,
+    changeLanguage,
+    theme,
+    themeLabel,
+    themePickerRef,
+    openThemePicker,
+    changeTheme,
+    appVersion,
+  } = useSettingsScreen();
 
   return (
     <View className="flex-1 bg-bgScreen">
@@ -82,55 +40,54 @@ const Settings = () => {
         title={i18n.t('chooseLanguage')}
         options={languageOptions}
         selected={language}
-        onSelect={changeLanguageHandler}
+        onSelect={changeLanguage}
       />
       <OptionPicker
         ref={themePickerRef}
         title={i18n.t('chooseTheme')}
         options={themeOptions}
         selected={theme}
-        onSelect={changeThemeHandler}
+        onSelect={changeTheme}
       />
       <ScrollView contentContainerClassName="px-[4%] py-4">
-        <Text className={sectionTitle}>{i18n.t('Budget')}</Text>
-        <View className={section}>
+        <SettingsSection title={i18n.t('Budget')}>
           <SettingsRow
             Icon={Banknote}
             label={i18n.t('monthlyBudget')}
-            value={userBudget ? formatMoney(userBudget) : i18n.t('notSet')}
-            valueStyle={userBudget ? 'font-num-medium' : undefined}
-            onPress={budgetHandler}
+            value={budgetLabel}
+            valueStyle={hasBudget ? 'font-num-medium' : undefined}
+            onPress={goToBudget}
+            testID="settings-budget"
           />
-        </View>
+        </SettingsSection>
 
-        <BackupSection sectionTitleStyle={sectionTitle} sectionStyle={section} />
+        <BackupSection />
 
-        <Text className={sectionTitle}>{i18n.t('preferences')}</Text>
-        <View className={section}>
+        <SettingsSection title={i18n.t('preferences')}>
           <SettingsRow
             Icon={Languages}
             label={i18n.t('language')}
-            value={language === 'system' ? i18n.t('deviceLanguage') : languageNames[language]}
-            onPress={() => languagePickerRef.current?.present()}
+            value={languageLabel}
+            onPress={openLanguagePicker}
+            testID="settings-language"
           />
-          <View className="h-px bg-borderColor mx-4" />
           <SettingsRow
             Icon={SunMoon}
             label={i18n.t('theme')}
-            value={themeOptions.find(({ value }) => value === theme)?.label()}
-            onPress={() => themePickerRef.current?.present()}
+            value={themeLabel}
+            onPress={openThemePicker}
+            testID="settings-theme"
           />
-        </View>
+        </SettingsSection>
 
-        <Text className={sectionTitle}>{i18n.t('about')}</Text>
-        <View className={section}>
+        <SettingsSection title={i18n.t('about')}>
           <SettingsRow
             Icon={Info}
             label={i18n.t('appVersion')}
-            value={appConfig.expo.version}
+            value={appVersion}
             valueStyle="font-num-medium"
           />
-        </View>
+        </SettingsSection>
       </ScrollView>
     </View>
   );
