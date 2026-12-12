@@ -1,20 +1,18 @@
-import { openDatabaseAsync, type SQLiteDatabase } from "expo-sqlite";
+import { openDatabaseAsync, type SQLiteDatabase } from 'expo-sqlite';
 
-import { MIGRATIONS, SCHEMA_VERSION } from "./schema";
+import { MIGRATIONS, SCHEMA_VERSION } from './schema';
 
-const DATABASE_NAME = "expense-tracker.db";
+const DATABASE_NAME = 'expense-tracker.db';
 
 let databasePromise: Promise<SQLiteDatabase> | null = null;
 
 const migrate = async (db: SQLiteDatabase) => {
-  const row = await db.getFirstAsync<{ user_version: number }>(
-    "PRAGMA user_version",
-  );
+  const row = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
   const currentVersion = row?.user_version ?? 0;
 
   // A newer schema means the app was downgraded; refuse instead of corrupting data.
   if (currentVersion > SCHEMA_VERSION) {
-    throw new Error("databaseTooNew");
+    throw new Error('databaseTooNew');
   }
 
   for (let version = currentVersion; version < SCHEMA_VERSION; version++) {
@@ -29,7 +27,7 @@ const migrate = async (db: SQLiteDatabase) => {
 const openAndMigrate = async (): Promise<SQLiteDatabase> => {
   const db = await openDatabaseAsync(DATABASE_NAME);
   try {
-    await db.execAsync("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;");
+    await db.execAsync('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
     await migrate(db);
     return db;
   } catch (error) {

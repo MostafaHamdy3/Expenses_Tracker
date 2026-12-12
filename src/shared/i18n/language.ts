@@ -1,23 +1,22 @@
-import { reloadAppAsync } from "expo";
+import { reloadAppAsync } from 'expo';
 
-import AppLanguage from "../../../modules/app-language";
-import { Language } from "./resources";
+import AppLanguage from '../../../modules/app-language';
+import { type Language } from './resources';
 
-export type LanguagePreference = Language | "system";
+export type LanguagePreference = Language | 'system';
 
 // Language names are shown in their own language, not translated.
 export const languageNames: Record<Language, string> = {
-  ar: "العربية",
-  en: "English",
+  ar: 'العربية',
+  en: 'English',
 };
 
-export const isLanguagePreference = (value: unknown): value is LanguagePreference => (
-  value === "system" || value === "ar" || value === "en"
-);
+export const isLanguagePreference = (value: unknown): value is LanguagePreference =>
+  value === 'system' || value === 'ar' || value === 'en';
 
 export const getLanguagePreference = (): LanguagePreference => {
   const language = AppLanguage.getLanguage();
-  return isLanguagePreference(language) ? language : "system";
+  return isLanguagePreference(language) ? language : 'system';
 };
 
 // Sets the per-app language natively so text and direction always come from native,
@@ -25,6 +24,6 @@ export const getLanguagePreference = (): LanguagePreference => {
 export const applyLanguagePreference = async (preference: LanguagePreference) => {
   if (preference === getLanguagePreference()) return;
 
-  await AppLanguage.setLanguage(preference === "system" ? null : preference);
+  await AppLanguage.setLanguage(preference === 'system' ? null : preference);
   await reloadAppAsync();
 };

@@ -1,9 +1,9 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { fetchBudget, saveBudget } from "../api/budget";
+import { fetchBudget, saveBudget } from '../api/budget';
 
 export const budgetKeys = {
-  all: ["budget"] as const,
+  all: ['budget'] as const,
 };
 
 export const useBudget = () =>

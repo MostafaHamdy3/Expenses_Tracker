@@ -1,12 +1,12 @@
-import React from 'react'
-import { ActivityIndicator, Text, TouchableOpacity } from 'react-native'
-import type { SvgProps } from 'react-native-svg'
+import React from 'react';
+import { ActivityIndicator, Text, TouchableOpacity } from 'react-native';
+import type { SvgProps } from 'react-native-svg';
 
-import { isRTL } from '@shared/i18n/resources'
-import { cn } from '@shared/utils/cn'
-import { fonts } from '@shared/theme/fonts'
-import { useTheme } from '@shared/theme/useTheme'
-import ChevronRight from '@assets/svgs/chevron-right.svg'
+import { isRTL } from '@shared/i18n/resources';
+import { cn } from '@shared/utils/cn';
+import { fonts } from '@shared/theme/fonts';
+import { useTheme } from '@shared/theme/useTheme';
+import ChevronRight from '@assets/svgs/chevron-right.svg';
 
 type SettingsRowProps = {
   Icon: React.FC<SvgProps>;
@@ -21,7 +21,16 @@ type SettingsRowProps = {
 
 const chevronStyle = { transform: [{ rotate: isRTL() ? '180deg' : '0deg' }] };
 
-export const SettingsRow = ({ Icon, label, value, valueStyle, destructive, isLoading, testID, onPress }: SettingsRowProps) => {
+export const SettingsRow = ({
+  Icon,
+  label,
+  value,
+  valueStyle,
+  destructive,
+  isLoading,
+  testID,
+  onPress,
+}: SettingsRowProps) => {
   const { getThemeColor } = useTheme();
 
   return (
@@ -36,10 +45,17 @@ export const SettingsRow = ({ Icon, label, value, valueStyle, destructive, isLoa
       testID={testID}
     >
       <Icon width={22} height={22} color={getThemeColor(destructive ? 'error500' : 'mainColor')} />
-      <Text className={`flex-1 text-[16px] ${fonts.medium} ${destructive ? 'text-error500' : 'text-mainColor'}`}>{label}</Text>
+      <Text
+        className={`flex-1 text-[16px] ${fonts.medium} ${destructive ? 'text-error500' : 'text-mainColor'}`}
+      >
+        {label}
+      </Text>
       {!!value && (
         <Text
-          className={cn(`max-w-[50%] text-[15px] text-placeholderColor ${fonts.regular}`, valueStyle)}
+          className={cn(
+            `max-w-[50%] text-[15px] text-placeholderColor ${fonts.regular}`,
+            valueStyle,
+          )}
           numberOfLines={1}
         >
           {value}
@@ -47,14 +63,16 @@ export const SettingsRow = ({ Icon, label, value, valueStyle, destructive, isLoa
       )}
       {isLoading ? (
         <ActivityIndicator size="small" colorClassName="accent-placeholderColor" />
-      ) : onPress && (
-        <ChevronRight
-          width={18}
-          height={18}
-          color={getThemeColor('placeholderColor')}
-          style={chevronStyle}
-        />
+      ) : (
+        onPress && (
+          <ChevronRight
+            width={18}
+            height={18}
+            color={getThemeColor('placeholderColor')}
+            style={chevronStyle}
+          />
+        )
       )}
     </TouchableOpacity>
-  )
-}
+  );
+};

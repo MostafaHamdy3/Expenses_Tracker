@@ -1,8 +1,8 @@
-import React from "react";
-import { TouchableOpacity, Text } from "react-native"
-import { Indicator } from "./Indicator";
-import { cn } from "@shared/utils/cn";
-import { fonts } from "@shared/theme/fonts";
+import React from 'react';
+import { TouchableOpacity, Text } from 'react-native';
+import { Indicator } from './Indicator';
+import { cn } from '@shared/utils/cn';
+import { fonts } from '@shared/theme/fonts';
 
 type ButtonProps = {
   btnText: string;
@@ -22,12 +22,15 @@ export const Button = ({
   disabled,
   customStyle,
   textStyle,
-  loadingColorClassName = "accent-white",
+  loadingColorClassName = 'accent-white',
   testID,
 }: ButtonProps) => {
   return (
     <TouchableOpacity
-      className={cn("w-[45%] h-11.5 justify-center items-center rounded-xl m-2.5 bg-primaryColor", customStyle)}
+      className={cn(
+        'w-[45%] h-11.5 justify-center items-center rounded-xl m-2.5 bg-primaryColor',
+        customStyle,
+      )}
       onPress={onPress}
       disabled={disabled}
       activeOpacity={0.7}
@@ -36,10 +39,13 @@ export const Button = ({
       accessibilityState={{ disabled: !!disabled, busy: !!isLoading }}
       testID={testID}
     >
-      {isLoading
-        ? <Indicator size="small" colorClassName={loadingColorClassName} />
-        : <Text className={cn(`text-white text-center text-[15px] ${fonts.medium}`, textStyle)}>{btnText}</Text>
-      }
+      {isLoading ? (
+        <Indicator size="small" colorClassName={loadingColorClassName} />
+      ) : (
+        <Text className={cn(`text-white text-center text-[15px] ${fonts.medium}`, textStyle)}>
+          {btnText}
+        </Text>
+      )}
     </TouchableOpacity>
   );
 };

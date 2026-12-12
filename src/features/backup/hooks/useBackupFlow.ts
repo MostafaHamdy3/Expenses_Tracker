@@ -1,18 +1,13 @@
-import { Alert } from "react-native";
+import { Alert } from 'react-native';
 
-import i18n from "@shared/i18n/config";
-import { BackupError } from "../types/backup";
-import { isBackupStale } from "../utils/backupReminder";
-import {
-  useExportBackup,
-  useLastBackupAt,
-  usePickBackup,
-  useRestoreBackup,
-} from "./useBackup";
+import i18n from '@shared/i18n/config';
+import { BackupError } from '../types/backup';
+import { isBackupStale } from '../utils/backupReminder';
+import { useExportBackup, useLastBackupAt, usePickBackup, useRestoreBackup } from './useBackup';
 
 const showError = (error: unknown) => {
-  const messageKey = error instanceof BackupError ? error.code : "backupUnexpectedError";
-  Alert.alert(i18n.t("backupFailedTitle"), i18n.t(messageKey));
+  const messageKey = error instanceof BackupError ? error.code : 'backupUnexpectedError';
+  Alert.alert(i18n.t('backupFailedTitle'), i18n.t(messageKey));
 };
 
 // Screen state for exporting and restoring: export -> pick a folder -> file written there;
@@ -43,7 +38,10 @@ export const useBackupFlow = () => {
     const { expensesCount } = pendingBackup.summary;
     restoreMutation.mutate(pendingBackup.data, {
       onSuccess: () => {
-        Alert.alert(i18n.t("restoreDoneTitle"), i18n.t("restoreDoneMessage", { count: expensesCount }));
+        Alert.alert(
+          i18n.t('restoreDoneTitle'),
+          i18n.t('restoreDoneMessage', { count: expensesCount }),
+        );
       },
       onError: showError,
       // Drop the in-memory copy of the file whether the restore worked or not.

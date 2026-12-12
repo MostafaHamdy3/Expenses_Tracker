@@ -1,8 +1,4 @@
-import {
-  EXPENSE_TITLE_MAX_LENGTH,
-  MAX_AMOUNT_CENTS,
-  MAX_DATE_SECONDS,
-} from '@shared/db/schema';
+import { EXPENSE_TITLE_MAX_LENGTH, MAX_AMOUNT_CENTS, MAX_DATE_SECONDS } from '@shared/db/schema';
 
 import { BackupError, type BackupData } from '../types/backup';
 import {

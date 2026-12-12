@@ -3,7 +3,7 @@ import { initReactI18next } from 'react-i18next';
 
 import { appLanguage, resources } from './resources';
 
-export const defaultNS = 'common'
+export const defaultNS = 'common';
 
 i18n.use(initReactI18next).init({
   resources,
@@ -15,7 +15,7 @@ i18n.use(initReactI18next).init({
   defaultNS,
   interpolation: {
     escapeValue: false,
-  }
+  },
 });
 
 export default i18n;
